@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+/*
+ * Website colours. Not "inline", so the colours chosen in the admin panel can replace these
+ * variables (see lib/content/theme.js). Use the variables, never the hex values.
+ */
+@theme static {
+  --color-navy-950: #040c1f;
+  --color-navy-925: #061230;
+  --color-navy-900: #071533;
+  --color-navy-800: #0b1f47;
+  --color-navy-700: #12306a;
+
+  --color-gold-300: #f6dc93;
+  --color-gold-400: #ebc562;
+  --color-gold-500: #d9a93c;
+  --color-gold-600: #b8862b;
+}
+
+/*
+ * Type scale (root stays 16px). Not "inline", so utilities read these variables and the
+ * public website can use its own smaller values (.site-scale below). Admin uses these.
+ */
+@theme {
+  --text-base: 0.9375rem; /* 15px */
+  --text-lg: 1rem; /* 16px */
+  --text-xl: 1.0625rem; /* 17px */
+  --text-2xl: 1.25rem; /* 20px */
+  --text-3xl: 1.4375rem; /* 23px */
+  --text-4xl: 1.75rem; /* 28px */
+  --text-5xl: 2.0625rem; /* 33px */
+  --text-6xl: 2.5rem; /* 40px */
+  --text-7xl: 3.25rem; /* 52px */
+  --text-8xl: 4rem; /* 64px */
+}
+
+/* Public website */
+.site-scale {
+  --text-sm: 0.8125rem; /* 13px */
+  --text-base: 0.875rem; /* 14px */
+  --text-lg: 0.9375rem; /* 15px */
+  --text-xl: 1rem; /* 16px */
+  --text-2xl: 1.15625rem; /* 18.5px */
+  --text-3xl: 1.3125rem; /* 21px */
+  --text-4xl: 1.59375rem; /* 25.5px */
+  --text-5xl: 1.875rem; /* 30px */
+  --text-6xl: 2.25rem; /* 36px */
+  --text-7xl: 2.875rem; /* 46px */
+  --text-8xl: 3.5rem; /* 56px */
+  font-size: var(--text-base);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-navy-950);
+  color: #fff;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Scrollbar in the site theme: navy track, gold thumb ---------- */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-950);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-gold-300), var(--color-gold-600));
+  border: 2px solid var(--color-navy-950);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-400);
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-navy-950);
+}
+
+/* Firefox. Kept separate: these properties would override the styles above in Chrome. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--color-gold-500) var(--color-navy-950);
+    scrollbar-width: thin;
+  }
+}
+
+/* A slim, quiet scrollbar for small scrolling lists inside the admin panel. */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-gold-500) 55%, transparent);
+  border: 0;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .thin-scroll {
+    scrollbar-color: var(--color-gold-500) transparent;
+  }
+}
+
+/* Side gap of the page. Change it here and every section follows. */
+:root {
+  --gutter: 1.25rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 2.75rem;
+  }
+}
+@media (min-width: 1536px) {
+  :root {
+    --gutter: 4.5rem;
+  }
+}
+
+/* Header, hero, sections and footer share these edges, so the side gaps match everywhere. */
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 94rem;
+  padding-inline: var(--gutter);
+}
+
+@utility container-wide {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 94rem;
+  padding-inline: var(--gutter);
+}
+
+/* One shared vertical rhythm for every section. */
+@utility section-y {
+  padding-block: 6rem;
+  @media (min-width: 1024px) {
+    padding-block: 9rem;
+  }
+}
+
+@utility text-gold-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-gold-300) 0%,
+    var(--color-gold-500) 55%,
+    var(--color-gold-600) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-gold-300),
+    var(--color-gold-500) 55%,
+    var(--color-gold-600)
+  );
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@keyframes wave-shine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    translate: -50px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    translate: 50px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    scale: 1;
+    opacity: 0.8;
+  }
+  to {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Hero text: plays on load, no JavaScript needed. */
+.hero-in > * {
+  animation: reveal-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.hero-in > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-in > *:nth-child(3) { animation-delay: 0.24s; }
+.hero-in > *:nth-child(4) { animation-delay: 0.36s; }
+.hero-in > *:nth-child(5) { animation-delay: 0.48s; }
+.hero-in > *:nth-child(6) { animation-delay: 0.6s; }
+
+.animate-kenburns {
+  animation: kenburns 14s ease-out both;
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float-y 8s ease-in-out 1s infinite;
+}
+
+.wave-shine {
+  stroke-dasharray: 70 930;
+  animation: wave-shine 7s linear infinite;
+}
+
+/*
+ * Scroll reveal. "reveal-on" is added by ScrollReveal.jsx once JavaScript runs,
+ * so content is never hidden if scripts fail. Animations use fill "backwards"
+ * so hover transforms keep working after the reveal ends.
+ */
+.reveal-on [data-reveal]:not(.is-visible),
+.reveal-on [data-reveal-stagger]:not(.is-visible) > * {
+  opacity: 0;
+}
+[data-reveal].is-visible,
+[data-reveal-stagger].is-visible > * {
+  animation: reveal-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+[data-reveal-stagger].is-visible > *:nth-child(2) { animation-delay: 0.08s; }
+[data-reveal-stagger].is-visible > *:nth-child(3) { animation-delay: 0.16s; }
+[data-reveal-stagger].is-visible > *:nth-child(4) { animation-delay: 0.24s; }
+[data-reveal-stagger].is-visible > *:nth-child(5) { animation-delay: 0.32s; }
+[data-reveal-stagger].is-visible > *:nth-child(6) { animation-delay: 0.4s; }
+[data-reveal-stagger].is-visible > *:nth-child(7) { animation-delay: 0.48s; }
+[data-reveal-stagger].is-visible > *:nth-child(n + 8) { animation-delay: 0.56s; }
+
+/* Side entrances: data-reveal="left" or data-reveal="right" */
+[data-reveal="left"].is-visible {
+  animation-name: reveal-left;
+}
+[data-reveal="right"].is-visible {
+  animation-name: reveal-right;
+}
+
+/* More entrances: "zoom" and "flip" on one element, or on each child of a stagger group */
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-flip {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-70deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0);
+  }
+}
+
+[data-reveal="zoom"].is-visible,
+[data-reveal-stagger="zoom"].is-visible > * {
+  animation-name: reveal-zoom;
+}
+[data-reveal-stagger="flip"].is-visible > * {
+  animation-name: reveal-flip;
+}
+[data-reveal-stagger="left"].is-visible > * {
+  animation-name: reveal-left;
+}
+[data-reveal-stagger="right"].is-visible > * {
+  animation-name: reveal-right;
+}
+
+/* Tied to the scroll position. Browsers without support simply show a still page. */
+.scroll-progress {
+  scale: 0 1;
+  transform-origin: left;
+}
+@keyframes progress {
+  to {
+    scale: 1 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* A line that draws itself once its section is visible */
+.draw-line {
+  transform-origin: left;
+  transition: scale 1.6s ease 0.2s;
+}
+.reveal-on [data-reveal]:not(.is-visible) .draw-line {
+  scale: 0 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

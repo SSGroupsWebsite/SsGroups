@@ -5,6 +5,7 @@ import Brands from "@/components/Brands";
 import GlobalReach from "@/components/GlobalReach";
 import WhyChoose from "@/components/WhyChoose";
 import CallToAction from "@/components/CallToAction";
+import OfficesSection from "@/components/OfficesSection";
 import { DARK, DARK_2, stack, WHITE } from "@/components/PageStack";
 import { pageMetadata } from "@/lib/seo";
 import { getContent } from "@/lib/server/content";
@@ -15,7 +16,7 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  const [layout, brands, home] = await Promise.all([getContent("pageLayout"), getContent("brands"), getHomeProducts()]);
+  const [layout, brands, home, offices] = await Promise.all([getContent("pageLayout"), getContent("brands"), getHomeProducts(), getContent("offices")]);
 
   // The order of the sections is chosen in the admin panel.
   const { nodes } = stack("home", layout.home, {
@@ -25,6 +26,7 @@ export default async function Home() {
     reach: { top: DARK, bottom: DARK, wave: true, render: ({ nextColor }) => <GlobalReach nextColor={nextColor} /> },
     why: { top: WHITE, bottom: "#e0f2fe", render: () => <WhyChoose /> },
     brands: { show: Boolean(brands.items?.length), top: WHITE, bottom: WHITE, render: () => <Brands /> },
+    offices: { show: Boolean(offices.items?.length), top: DARK, bottom: DARK, render: ({ topColor }) => <OfficesSection topColor={topColor} /> },
     cta: { top: DARK, bottom: DARK, render: ({ topColor }) => <CallToAction topColor={topColor} /> },
   });
 

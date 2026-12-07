@@ -1,9 +1,7 @@
 import AboutHero from "@/components/AboutHero";
-import OfficeCards from "@/components/OfficeCards";
+import OfficesSection from "@/components/OfficesSection";
 import WhoWeAre from "@/components/WhoWeAre";
-import { MapPin } from "lucide-react";
 import { Mission, WhoWeServe, OurPromise } from "@/components/AboutExtras";
-import { DotMap, GoldHeading, Horizon } from "@/components/GoldHeading";
 import CallToAction from "@/components/CallToAction";
 import { DARK, stack, WHITE } from "@/components/PageStack";
 import { getContent } from "@/lib/server/content";
@@ -23,9 +21,8 @@ export async function generateMetadata() {
 const SLATE = "oklch(96.8% 0.007 247.896)";
 
 export default async function AboutPage() {
-  const [c, offices, layout, labels] = await Promise.all([
+  const [c, layout, labels] = await Promise.all([
     getContent("aboutPage"),
-    getContent("offices"),
     getContent("pageLayout"),
     getContent("labels"),
   ]);
@@ -35,20 +32,7 @@ export default async function AboutPage() {
     mission: { show: Boolean(c.mission?.length), top: DARK, bottom: DARK, wave: true, render: ({ nextColor }) => <Mission content={c} nextColor={nextColor} /> },
     serve: { show: Boolean(c.serveItems?.length), top: WHITE, bottom: SLATE, render: () => <WhoWeServe content={c} /> },
     promise: { show: Boolean(c.promiseItems?.length), top: DARK, bottom: DARK, render: ({ topColor }) => <OurPromise content={c} topColor={topColor} /> },
-    offices: {
-      top: DARK,
-      bottom: DARK,
-      render: () => (
-        <section className="relative isolate overflow-hidden bg-navy-950 pt-16 lg:pt-20">
-          <DotMap />
-          <div className="container-x">
-            <GoldHeading badge={c.officesBadge} title={c.officesTitle} subtitle={c.officesSubtitle} icon={MapPin} goldWords={2} italic underline flank />
-            <OfficeCards items={offices.items} pictured />
-          </div>
-          <Horizon className="mt-6 h-28 md:h-44" />
-        </section>
-      ),
-    },
+    offices: { top: DARK, bottom: DARK, render: () => <OfficesSection /> },
     cta: { top: DARK, bottom: DARK, render: ({ topColor }) => <CallToAction topColor={topColor} content={c.cta} /> },
   });
 

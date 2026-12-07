@@ -114,7 +114,7 @@ export async function DetailHero({ product, content: c, whatsapp, nextColor = "#
             <div aria-hidden="true" className="absolute inset-6 rounded-full bg-gold-500/25 blur-3xl" />
             {/* The 1px padding over a gradient draws the gold border. */}
             <div className="relative rounded-[2rem] bg-gradient-to-br from-gold-300 via-white/10 to-sky-400/50 p-px shadow-2xl shadow-black/60">
-              <div className="relative aspect-square overflow-hidden rounded-[calc(2rem-1px)] bg-navy-900">
+              <div className="relative aspect-square overflow-hidden rounded-[calc(2rem-1px)] bg-white">
                 <Img src={gallery[0]} alt={name} fill priority sizes="(min-width:1024px) 40rem, 100vw" className="animate-kenburns object-contain" />
               </div>
             </div>
@@ -126,7 +126,7 @@ export async function DetailHero({ product, content: c, whatsapp, nextColor = "#
           {gallery.length > 1 && (
             <ul className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
               {gallery.slice(1).map((photo, i) => (
-                <li key={`${photo}-${i}`} className="relative aspect-square overflow-hidden rounded-2xl border border-white/20 bg-navy-900">
+                <li key={`${photo}-${i}`} className="relative aspect-square overflow-hidden rounded-2xl border border-white/20 bg-white">
                   <Img src={photo} alt={`${name} photo ${i + 2}`} fill sizes="13rem" className="object-contain" />
                 </li>
               ))}

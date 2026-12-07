@@ -23,7 +23,8 @@ export default function ScrollReveal() {
           }
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      // Threshold stays 0: a very tall grid can never have a set share of itself on screen.
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" }
     );
 
     document

@@ -17,7 +17,7 @@ export async function Card({ product }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-300/40 transition duration-300 hover:-translate-y-2 hover:border-gold-500/70 hover:shadow-2xl hover:shadow-gold-600/20">
       {/* Photos are shown whole, never cropped */}
-      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden bg-navy-900">
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden bg-white">
         <Img src={image} alt="" fill sizes="(min-width:1280px) 33vw, (min-width:640px) 50vw, 100vw" className="object-contain" />
       </Link>
       <span aria-hidden="true" className="block h-1 bg-gold-gradient" />

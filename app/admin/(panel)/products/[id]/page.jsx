@@ -20,7 +20,7 @@ const blank = {
   group_key: "frozen",
   published: true,
   show_home: false,
-  sort_order: 100,
+  sort_order: 1, // new products show first
   icon: "Package",
   image: "",
   gallery: [],
@@ -38,10 +38,6 @@ export default async function ProductEditor({ params }) {
   const isNew = id === "new";
   const categories = await loadAdminCategories();
   let initial = { ...blank, group_key: categories[0].key };
-  if (isNew) {
-    const { count } = await adminDb().from("products").select("id", { count: "exact", head: true });
-    initial.sort_order = (count || 0) + 1;
-  }
 
   if (!isNew) {
     if (!UUID.test(id)) notFound();

@@ -30,10 +30,10 @@ function useRows(items, onChange) {
 
   return {
     keys,
-    add(item) {
+    add(item, first) {
       const key = uid();
-      setKeys([...keys, key]);
-      onChange([...items, item]);
+      setKeys(first ? [key, ...keys] : [...keys, key]);
+      onChange(first ? [item, ...items] : [...items, item]);
       return key;
     },
     set(i, item) {
@@ -392,8 +392,11 @@ function ListField({ field, value, onChange }) {
   // The grey line under each title comes from the row's first other piece of text.
   const texts = field.fields.filter((f) => f.name !== field.titleKey && (!f.type || f.type === "text" || f.type === "textarea"));
 
+  const addButton = <AddButton onClick={() => setOpenKey(rows.add({}, field.addFirst))}>Add new</AddButton>;
+
   return (
     <div className="@container space-y-2">
+      {field.addFirst && addButton}
       <ol className="space-y-2 empty:hidden">
         {items.map((item, i) => {
           const key = rows.keys[i];
@@ -437,7 +440,7 @@ function ListField({ field, value, onChange }) {
           );
         })}
       </ol>
-      <AddButton onClick={() => setOpenKey(rows.add({}))}>Add new</AddButton>
+      {!field.addFirst && addButton}
     </div>
   );
 }
